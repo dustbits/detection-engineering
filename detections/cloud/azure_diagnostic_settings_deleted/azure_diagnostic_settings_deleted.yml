@@ -7,12 +7,12 @@ description: >
   blinds detection for that source. Covers both Azure Monitor
   (microsoft.insights) and Entra ID (microsoft.aadiam) settings.
 references:
-  - https://attack.mitre.org/techniques/T1562/008/
+  - https://attack.mitre.org/techniques/T1685/002/
 author: Starter example
 date: 2026-12-11
 tags:
-  - attack.defense-evasion
-  - attack.t1562.008
+  - attack.defense-impairment
+  - attack.t1685.002
 logsource:
   product: azure
   service: activitylogs

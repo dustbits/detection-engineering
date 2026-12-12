@@ -34,7 +34,7 @@
       "enabled": true
     },
     {
-      "techniqueID": "T1562.008",
+      "techniqueID": "T1685.002",
       "score": 2,
       "comment": "Azure or Entra ID Diagnostic Setting Deleted",
       "enabled": true

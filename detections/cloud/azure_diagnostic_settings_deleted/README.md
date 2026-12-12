@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| ATT&CK | T1562.008 Disable or Modify Cloud Logs |
+| ATT&CK | T1685.002 Disable or Modify Cloud Log |
 | Data | `AzureActivity` |
 | Severity | Medium, High for security relevant resources |
 | Status | Experimental (starter example) |

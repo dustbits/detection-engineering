@@ -12,7 +12,7 @@ references:
 author: Starter example
 date: 2026-12-11
 tags:
-  - attack.defense-evasion
+  - attack.defense-impairment
   - attack.privilege-escalation
   - attack.t1484.002
 logsource:

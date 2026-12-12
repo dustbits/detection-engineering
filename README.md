@@ -23,7 +23,7 @@ Every detection ships as one folder with five parts, and CI fails if any are mis
 | [Entra ID password spray from a single IP](detections/identity/entra_password_spray/) | T1110.003 | SigninLogs |
 | [Credential added to an app or service principal](detections/identity/entra_app_credential_added/) | T1098.001 | AuditLogs |
 | [Domain federation settings modified](detections/identity/entra_federation_trust_modified/) | T1484.002 | AuditLogs |
-| [Diagnostic setting deleted](detections/cloud/azure_diagnostic_settings_deleted/) | T1562.008 | AzureActivity |
+| [Diagnostic setting deleted](detections/cloud/azure_diagnostic_settings_deleted/) | T1685.002 | AzureActivity |
 
 Full table with test counts and known gaps: [docs/coverage.md](docs/coverage.md).
 

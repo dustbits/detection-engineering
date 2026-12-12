@@ -1,5 +1,5 @@
 // Azure or Entra ID diagnostic setting deleted
-// ATT&CK T1562.008 | Table: AzureActivity | Suggested schedule: every 15m, look back 15m
+// ATT&CK T1685.002 | Table: AzureActivity | Suggested schedule: every 15m, look back 15m
 AzureActivity
 | where TimeGenerated > ago(15m)
 | where OperationNameValue endswith "/DIAGNOSTICSETTINGS/DELETE"
