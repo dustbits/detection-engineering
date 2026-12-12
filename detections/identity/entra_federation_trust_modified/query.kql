@@ -1,0 +1,13 @@
+// Entra ID domain federation settings modified
+// ATT&CK T1484.002 | Table: AuditLogs | Suggested schedule: every 1h, look back 1h
+AuditLogs
+| where TimeGenerated > ago(1h)
+| where OperationName in ("Set domain authentication", "Set federation settings on domain")
+| where Result =~ "success"
+| extend Initiator = coalesce(
+    tostring(InitiatedBy.user.userPrincipalName),
+    tostring(InitiatedBy.app.displayName))
+| extend InitiatorIP = tostring(InitiatedBy.user.ipAddress)
+| extend Domain = tostring(TargetResources[0].displayName)
+| extend Changes = TargetResources[0].modifiedProperties
+| project TimeGenerated, OperationName, Domain, Initiator, InitiatorIP, Changes, CorrelationId

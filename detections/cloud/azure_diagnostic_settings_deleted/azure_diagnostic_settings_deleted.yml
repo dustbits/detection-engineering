@@ -1,0 +1,26 @@
+title: Azure or Entra ID Diagnostic Setting Deleted
+id: a17af5b2-d608-4653-a23e-2af1405604b8
+status: experimental
+description: >
+  A diagnostic setting was deleted from an Azure resource or from Entra ID.
+  Diagnostic settings are what ship logs to Sentinel, so deleting one quietly
+  blinds detection for that source. Covers both Azure Monitor
+  (microsoft.insights) and Entra ID (microsoft.aadiam) settings.
+references:
+  - https://attack.mitre.org/techniques/T1562/008/
+author: Starter example
+date: 2026-12-11
+tags:
+  - attack.defense-evasion
+  - attack.t1562.008
+logsource:
+  product: azure
+  service: activitylogs
+detection:
+  selection:
+    OperationNameValue|endswith: /DIAGNOSTICSETTINGS/DELETE
+    ActivityStatusValue: Success
+  condition: selection
+falsepositives:
+  - Planned logging changes or resource decommissioning through infrastructure as code
+level: medium

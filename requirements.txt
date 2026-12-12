@@ -1,0 +1,8 @@
+# Pinned together on purpose: pySigma 2.x breaks the Kusto backend, so the
+# toolchain stays on pySigma 1.x until the backend catches up.
+pySigma==1.5.1
+sigma-cli==3.1.0
+pySigma-backend-kusto==1.0.1
+pySigma-backend-splunk==2.1.0
+PyYAML>=6.0,<7
+pytest>=8,<10

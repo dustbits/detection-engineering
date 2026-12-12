@@ -1,0 +1,24 @@
+// Credential added to an Entra ID application or service principal
+// ATT&CK T1098.001 | Table: AuditLogs | Suggested schedule: every 1h, look back 1h
+AuditLogs
+| where TimeGenerated > ago(1h)
+| where OperationName == "Add service principal credentials"
+    or OperationName contains "Certificates and secrets management"
+| where Result =~ "success"
+// Who did it, and from where
+| extend Initiator = coalesce(
+    tostring(InitiatedBy.user.userPrincipalName),
+    tostring(InitiatedBy.app.displayName))
+| extend InitiatorIP = tostring(InitiatedBy.user.ipAddress)
+// Which app, and what kind of credential
+| mv-expand Target = TargetResources
+| extend AppName = tostring(Target.displayName), AppObjectId = tostring(Target.id)
+// Keep the raw changes rather than filtering on one property name, so an
+// event with an unexpected shape still alerts instead of silently dropping
+| extend ModifiedProps = tostring(Target.modifiedProperties)
+| extend CredentialType = case(
+    ModifiedProps has "AsymmetricX509Cert", "Certificate",
+    ModifiedProps has "Password", "Client secret",
+    "Unknown")
+| project TimeGenerated, OperationName, Initiator, InitiatorIP, AppName, AppObjectId,
+    CredentialType, ModifiedProps, CorrelationId

@@ -1,0 +1,19 @@
+# Each case replays a sample file through the Sigma rule and checks how many
+# alerts it would raise. known_gap marks a miss we accept and document.
+cases:
+  - name: Burst from one IP across 14 accounts
+    samples: samples/tp_single_ip_burst.jsonl
+    expect_alerts: 1
+  - name: Two separate bursts from the same IP raise two alerts
+    samples: samples/tp_two_bursts_same_ip.jsonl
+    expect_alerts: 2
+  - name: One user mistyping their own password
+    samples: samples/tn_single_user_typos.jsonl
+    expect_alerts: 0
+  - name: Office NAT after a forced reset stays under threshold
+    samples: samples/tn_office_nat_below_threshold.jsonl
+    expect_alerts: 0
+  - name: Low and slow spray over six hours
+    samples: samples/gap_low_and_slow.jsonl
+    expect_alerts: 0
+    known_gap: true

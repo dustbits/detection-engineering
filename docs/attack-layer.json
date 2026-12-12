@@ -1,0 +1,43 @@
+{
+  "name": "Detection portfolio coverage",
+  "versions": {
+    "layer": "4.5",
+    "navigator": "5.1.0"
+  },
+  "domain": "enterprise-attack",
+  "description": "Techniques with at least one tested detection in this repo.",
+  "gradient": {
+    "colors": [
+      "#d6e9f8",
+      "#3d85c6"
+    ],
+    "minValue": 0,
+    "maxValue": 3
+  },
+  "techniques": [
+    {
+      "techniqueID": "T1098.001",
+      "score": 2,
+      "comment": "Credential Added to Entra ID Application or Service Principal",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1110.003",
+      "score": 2,
+      "comment": "Entra ID Password Spray From a Single IP",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1484.002",
+      "score": 3,
+      "comment": "Entra ID Domain Federation Settings Modified",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1562.008",
+      "score": 2,
+      "comment": "Azure or Entra ID Diagnostic Setting Deleted",
+      "enabled": true
+    }
+  ]
+}

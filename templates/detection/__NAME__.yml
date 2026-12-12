@@ -1,0 +1,23 @@
+title: TODO Short Title In Title Case
+id: __UUID__
+status: experimental
+description: >
+  TODO What behavior this catches, and why an attacker does it.
+references:
+  - https://attack.mitre.org/techniques/TODO/
+author: __AUTHOR__
+date: __DATE__
+tags:
+  - attack.TODO-tactic
+  - attack.tTODO
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  selection:
+    OperationName: TODO
+    Result: success
+  condition: selection
+falsepositives:
+  - TODO Who does this legitimately?
+level: medium

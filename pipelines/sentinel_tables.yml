@@ -1,0 +1,30 @@
+# Routes Sigma log sources to Microsoft Sentinel tables before the
+# azure_monitor pipeline maps and validates field names.
+# Usage: sigma convert -t kusto -p pipelines/sentinel_tables.yml -p azure_monitor <rule>
+name: Sentinel table routing
+priority: 5
+transformations:
+  - id: route_signinlogs
+    type: set_state
+    key: query_table
+    val: SigninLogs
+    rule_conditions:
+      - type: logsource
+        product: azure
+        service: signinlogs
+  - id: route_auditlogs
+    type: set_state
+    key: query_table
+    val: AuditLogs
+    rule_conditions:
+      - type: logsource
+        product: azure
+        service: auditlogs
+  - id: route_activitylogs
+    type: set_state
+    key: query_table
+    val: AzureActivity
+    rule_conditions:
+      - type: logsource
+        product: azure
+        service: activitylogs

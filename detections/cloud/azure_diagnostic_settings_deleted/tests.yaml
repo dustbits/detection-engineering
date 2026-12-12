@@ -1,0 +1,7 @@
+cases:
+  - name: Azure Monitor and Entra ID diagnostic settings deleted
+    samples: samples/tp_settings_deleted.jsonl
+    expect_alerts: 2
+  - name: Start events, a failed delete, and a settings write
+    samples: samples/tn_start_events_and_writes.jsonl
+    expect_alerts: 0

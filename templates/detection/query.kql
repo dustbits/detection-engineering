@@ -1,0 +1,11 @@
+// TODO detection title
+// ATT&CK TODO | Table: AuditLogs | Suggested schedule: every 1h, look back 1h
+AuditLogs
+| where TimeGenerated > ago(1h)
+| where OperationName == "TODO"
+| where Result =~ "success"
+// Add the context a responder needs: who, from where, against what
+| extend Initiator = coalesce(
+    tostring(InitiatedBy.user.userPrincipalName),
+    tostring(InitiatedBy.app.displayName))
+| project TimeGenerated, OperationName, Initiator, TargetResources, CorrelationId

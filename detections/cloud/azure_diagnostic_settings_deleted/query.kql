@@ -1,0 +1,10 @@
+// Azure or Entra ID diagnostic setting deleted
+// ATT&CK T1562.008 | Table: AzureActivity | Suggested schedule: every 15m, look back 15m
+AzureActivity
+| where TimeGenerated > ago(15m)
+| where OperationNameValue endswith "/DIAGNOSTICSETTINGS/DELETE"
+| where ActivityStatusValue =~ "Success"
+// The resource ID names the resource that lost its logging
+| extend Provider = tostring(split(OperationNameValue, "/")[0])
+| project TimeGenerated, Caller, CallerIpAddress, Provider, SubscriptionId,
+    ResourceGroup, _ResourceId, CorrelationId

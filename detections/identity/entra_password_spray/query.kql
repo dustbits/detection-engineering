@@ -1,0 +1,38 @@
+// Entra ID password spray from a single IP
+// ATT&CK T1110.003 | Table: SigninLogs | Suggested schedule: every 1h, look back 1h
+//
+// Why native KQL: Sigma's correlation rule describes the logic portably, but
+// the Kusto backend can't convert correlations, and this version adds
+// triage context the Sigma rule can't express.
+let lookback = 1h;
+let min_distinct_users = 10;
+let failure_codes = dynamic(["50126", "50053"]);
+let sprays =
+    SigninLogs
+    | where TimeGenerated > ago(lookback)
+    | where ResultType in (failure_codes)
+    | summarize
+        FailedAttempts = count(),
+        DistinctUsers = dcount(UserPrincipalName),
+        TargetedUsers = make_set(UserPrincipalName, 100),
+        Apps = make_set(AppDisplayName, 10),
+        UserAgents = make_set(UserAgent, 10),
+        Countries = make_set(Location, 10),
+        FirstSeen = min(TimeGenerated),
+        LastSeen = max(TimeGenerated)
+        by IPAddress
+    | where DistinctUsers >= min_distinct_users;
+// Triage context: did any account sign in successfully from the same IP?
+// If yes, treat that account as possibly compromised and raise severity.
+let successes =
+    SigninLogs
+    | where TimeGenerated > ago(lookback)
+    | where ResultType == "0"
+    | summarize SucceededUsers = make_set(UserPrincipalName, 100) by IPAddress;
+sprays
+| join kind=leftouter successes on IPAddress
+| project-away IPAddress1
+| extend SucceededUsers = coalesce(SucceededUsers, dynamic([]))
+| extend AnySuccess = array_length(SucceededUsers) > 0
+| extend Severity = iff(AnySuccess, "High", "Medium")
+| order by DistinctUsers desc

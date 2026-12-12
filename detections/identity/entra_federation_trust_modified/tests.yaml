@@ -1,0 +1,7 @@
+cases:
+  - name: Domain switched to federated, then federation settings changed
+    samples: samples/tp_federation_changes.jsonl
+    expect_alerts: 2
+  - name: Routine domain work and a failed federation change
+    samples: samples/tn_domain_admin_noise.jsonl
+    expect_alerts: 0

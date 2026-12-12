@@ -1,0 +1,7 @@
+cases:
+  - name: TODO the malicious activity
+    samples: samples/tp_TODO.jsonl
+    expect_alerts: 1
+  - name: TODO the closest legitimate look-alike
+    samples: samples/tn_TODO.jsonl
+    expect_alerts: 0

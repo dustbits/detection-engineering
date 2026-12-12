@@ -1,0 +1,7 @@
+cases:
+  - name: Secret on a service principal and certificate on an app registration
+    samples: samples/tp_credentials_added.jsonl
+    expect_alerts: 2
+  - name: Failed add and app updates that do not touch credentials
+    samples: samples/tn_failed_and_unrelated_updates.jsonl
+    expect_alerts: 0
